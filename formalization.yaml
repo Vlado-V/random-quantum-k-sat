@@ -48,7 +48,7 @@ sources:
     authors: ["Or Sattath", "Siddhardh C. Morampudi", "Christopher R. Laumann", "Roderich Moessner"]
     type: "paper"
     relationship: "background"
-    note: "Theorem 1 relates relative dimension to the independence polynomial. The proof here derives weighted incidence estimates."
+    note: "Theorem 1 relates relative dimension to the independence polynomial. Equation (7) gives the regular-tree precursor to the factor 1/e."
   - title: "Product, generic, and random generic quantum satisfiability"
     id: "https://arxiv.org/abs/0910.2058"
     authors: ["C. R. Laumann", "A. M. Läuchli", "R. Moessner", "A. Scardicchio", "S. L. Sondhi"]

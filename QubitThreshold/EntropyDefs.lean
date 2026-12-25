@@ -8,9 +8,10 @@ module
 public import Mathlib.Data.Set.Function
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
-# Scalar parameters for the random qubit model
+# Scalar parameters for the entropy and finite-arity bounds
 
 The smaller real branch of the equation `u exp(-u) = x` parametrizes the
 entropy profile on `0 ≤ x ≤ 1 / exp 1`.
@@ -36,6 +37,15 @@ def xi (k : ℕ) : ℝ := (1 - 1 / (k : ℝ)) ^ (k - 1)
 
 /-- Margin for trimming exceptional sites. -/
 def eta (k : ℕ) : ℝ := (k : ℝ)^2 / Real.sqrt ((2 : ℝ)^k)
+
+/-- Density cost per unit decrease of normalized log dimension.
+The expression takes its continuous limiting value zero at the origin. -/
+def finiteCost (k : ℕ) (s : ℝ) : ℝ :=
+  Real.log 2 / (-Real.log (1 - (1 - s / 2) ^ k))
+
+@[simp]
+theorem finiteCost_zero (k : ℕ) : finiteCost k 0 = 0 := by
+  simp [finiteCost]
 
 end QubitThreshold
 end

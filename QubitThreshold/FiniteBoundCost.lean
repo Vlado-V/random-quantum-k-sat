@@ -5,7 +5,7 @@ Authors: Vlado Vojdanovski
 -/
 module
 
-public import QubitThreshold.FiniteDefs
+public import QubitThreshold.EntropyDefs
 public import Mathlib.Tactic.Linarith
 
 /-!
