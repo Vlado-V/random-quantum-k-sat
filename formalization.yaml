@@ -1,0 +1,172 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Leading Satisfiability Threshold and Entropy of Random Quantum k-SAT"
+  description: >-
+    Random quantum k-SAT on sites of local dimension q with r rows per clause
+    has leading satisfiability threshold q^k/(e r k²) clauses per site.
+    For every fixed q ≥ 2 and r ≥ 1, the supremum of high-probability
+    satisfiable densities and the infimum of high-probability unsatisfiable
+    densities both tend to 1/e after multiplication by r k²/q^k.
+    At density u exp(−u) q^k/(r k²), for 0 ≤ u ≤ 1, the solution dimension
+    D is positive with high probability for all sufficiently large k, and
+    k² log(q^n/D)/n tends in probability to u − u²/2 as n and then k tend
+    to infinity. At the critical scaled load 1/e this gives 1/2.
+    Both laws hold for generic general and product rows and for uniform
+    supports sampled with or without replacement. The results extend to
+    varying dimensions and ranks under explicit growth and load conditions.
+    A separate finite-arity estimate bounds the unsatisfiable density of
+    rank-one qubit triples strictly below 1.687.
+  authors: ["Vlado Vojdanovski"]
+  responsible_maintainers: ["Vlado Vojdanovski"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["quant-ph", "math.PR", "math.CO"]
+  msc2020: ["81P45", "05C80", "68R07", "82B26"]
+
+sources:
+  - title: "The Leading Satisfiability Threshold and Entropy of Random Quantum k-SAT"
+    type: "paper"
+    authors: ["Vlado Vojdanovski"]
+    relationship: "formalizes"
+    location: "paper/random-quantum-k-sat.pdf, Theorem 1 and its threshold consequences, Appendix A, Theorem 15"
+    note: >-
+      The companion manuscript combines the finite qubit bound, the entropy
+      argument and the leading threshold with the exact constant 1/e.
+      The comparison includes the two support laws, both parameter spaces,
+      the explicit load bounds and the entropy at the endpoint.
+  - title: "A quantum Lovász local lemma"
+    id: "https://arxiv.org/abs/0911.1696"
+    authors: ["Andris Ambainis", "Julia Kempe", "Or Sattath"]
+    type: "paper"
+    relationship: "background"
+    note: "The high-degree separation in the proof refines the approach to random instances in Theorem 7."
+  - title: "When a local Hamiltonian must be frustration-free"
+    id: "https://arxiv.org/abs/1509.07766"
+    authors: ["Or Sattath", "Siddhardh C. Morampudi", "Christopher R. Laumann", "Roderich Moessner"]
+    type: "paper"
+    relationship: "background"
+    note: "Theorem 1 relates relative dimension to the independence polynomial. The proof here derives weighted incidence estimates."
+  - title: "Product, generic, and random generic quantum satisfiability"
+    id: "https://arxiv.org/abs/0910.2058"
+    authors: ["C. R. Laumann", "A. M. Läuchli", "R. Moessner", "A. Scardicchio", "S. L. Sondhi"]
+    type: "paper"
+    relationship: "background"
+    note: "Section II distinguishes product tests from product solutions. The entropy result uses the full solution space."
+  - title: "A slice-rank drift bound for random quantum k-SAT"
+    id: "https://arxiv.org/abs/2607.23847v1"
+    authors: ["J. B. Ravelomanana"]
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The rank decrease argument is motivated by this work. The companion paper
+      derives a different contraction bound for product rows and the proof
+      includes the resulting finite-arity integral estimate.
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    relationship: "builds-on"
+    note: >-
+      Mathlib provides the finite-dimensional linear algebra, polynomial,
+      measure, combinatorial and analytic foundations. The development
+      contains its own proofs of the quantum and random instance estimates.
+
+status:
+  scope: >-
+    The result identifies both leading thresholds. It leaves open their
+    equality at each fixed arity. For varying parameters, write Λ = q^k/r.
+    We require Λ/(k² log k) to tend to infinity. The lower bound and
+    entropy law also require Λ ≥ e q², and the moving loads for entropy
+    must eventually lie between zero and the lower load in Theorem 1.
+    The coefficient result uses absolute continuity of each marginal in
+    its own local coordinates. Every compared result is proved without
+    an additional axiom or conjectural input.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "QuantumKSAT.leading_threshold"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "QuantumKSAT.entropy_profile"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "QuantumKSAT.critical_entropy"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "QuantumKSAT.varying_threshold"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "QuantumKSAT.all_rows"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "QuantumKSAT.varying_entropy"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "QuantumKSAT.vanishing"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "QuantumKSAT.generic_dimensions"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "QuantumKSAT.qubit_bound"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "QuantumKSAT.qubit_three"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: >-
+    The formalization explicitly requires positive dimensions inside
+    the entropy event instead of assigning infinite deficit at zero.
+    The upper and lower statements use integer ceiling counts and
+    finite uniform probabilities. Generic kernel dimensions are minima,
+    with almost sure attainment proved separately. The formal witness
+    argument counts exceptional roots and weights the surviving words.
+    The finite qubit estimate uses a pivot projection proof. No claim is
+    made that every auxiliary lemma in the exposition is formalized.
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex agents assisted in developing the argument, combined and
+        edited the manuscripts, wrote and debugged the Lean development,
+        prepared the project documentation and performed statement checks.
+        Lean and Lake checked the proofs.
+  notes: >-
+    Vlado Vojdanovski directed the investigation, provided the manuscripts
+    and determined the scope of the formalization. The work used extensive
+    AI assistance.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Separate Codex agents inspected the theorem statements and the
+    mathematical arguments in the manuscript. The local build and
+    axiom checks covered all ten compared results. No independent
+    human peer review is claimed.

@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "QuantumKSAT.leading_threshold",
+    "QuantumKSAT.entropy_profile",
+    "QuantumKSAT.critical_entropy",
+    "QuantumKSAT.varying_threshold",
+    "QuantumKSAT.all_rows",
+    "QuantumKSAT.varying_entropy",
+    "QuantumKSAT.vanishing",
+    "QuantumKSAT.generic_dimensions",
+    "QuantumKSAT.qubit_bound",
+    "QuantumKSAT.qubit_three"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
